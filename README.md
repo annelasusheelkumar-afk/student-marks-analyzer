@@ -13,7 +13,7 @@ creates a result report for a class teacher.
 
 ## Input format
 A CSV file with a header line:
-
+...
 name,marks
 susheel,95
 raju,88
@@ -32,5 +32,5 @@ Failed names: ['krishna', 'mittu']
 
 ## What I learned
 - I learned to read a CSV file and loop through each row.
-- A mistake I made was ...
+- A mistake I made was adding the mark instead of adding 1 to the counter.
 - Next I want to learn Pandas and SQL.
