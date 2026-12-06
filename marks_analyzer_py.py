@@ -1,36 +1,48 @@
-# Student Marks Analyzer
+import csv
 
-A Python program that reads student marks from a CSV file and
-creates a result report for a class teacher.
+def analyze(filename):
+    total = 0
+    count = 0
+    passed = 0
+    failed = 0
+    highest = 0
+    topper = ""
+    failed_names = []
 
-## What it does
-- Calculates the total and average marks
-- Counts how many students passed (35 or more) and failed
-- Finds the topper
-- Gives each student a grade: A (80+), B (60-79), C (35-59), Fail (below 35)
-- Lists the names of the students who failed
-- Saves a summary to report.txt
 
-## Input format
-A CSV file with a header line:
+    with open(filename, "r") as file:
+        reader = csv.reader(file)
+        next(reader)
+        for row in reader:
+            name = row[0]
+            marks = int(row[1])
 
-name,marks
-susheel,95
-raju,88
+            total = total + marks
+            count = count + 1
 
-## How to run
-1. Keep students.csv and marks_analyzer.py in the same folder.
-2. Run: python marks_analyzer.py
+            if marks > highest:
+                highest = marks
+                topper = name
 
-## Example output
-Total: 645
-Average: 64.5
-Passed: 8
-Failed: 2
-Topper: susheel (95)
-Failed names: ['krishna', 'mittu']
+            if marks >= 80:
+                grade = "A"
+            elif marks >= 60:
+                grade = "B"
+            elif marks >= 35:
+                grade = "C"
+            else:
+                grade = "Fail"
 
-## What I learned
-- I learned to ...
-- A mistake I made was ...
-- Next I want to ...
+            if marks >= 35:
+                passed = passed + 1
+            else:
+                failed = failed + 1
+                failed_names.append(name)
+            print(name, marks, grade)
+
+    average = total / count if count > 0 else 0
+    print("Summary (Total, Count, Average, Passed, Failed, Highest, Topper):")
+    print(total, count, average, passed, failed, highest, topper)
+    print("Failed Names:", failed_names)
+
+analyze("students.csv")
