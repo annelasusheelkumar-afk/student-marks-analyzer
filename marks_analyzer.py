@@ -24,14 +24,7 @@ def analyze(filename):
                 highest = marks
                 topper = name
 
-            if marks >= 80:
-                grade = "A"
-            elif marks >= 60:
-                grade = "B"
-            elif marks >= 35:
-                grade = "C"
-            else:
-                grade = "Fail"
+            grade = get_grade(marks)
 
             if marks >= 35:
                 passed = passed + 1
